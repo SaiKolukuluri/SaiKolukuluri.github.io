@@ -2,193 +2,826 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sai Kolukuluri | VLSI Design Verification</title>
-    <meta name="description" content="Portfolio of Sai Kolukuluri, aspiring VLSI Design Verification Engineer.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="Sai Kolukuluri — VLSI Design Verification Engineer portfolio. Explore digital design, SystemVerilog, UVM and verification projects.">
+<title>Sai Kolukuluri | VLSI Design Verification</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            color: #1e293b;
-            line-height: 1.7;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-        header {
-            background: #0f172a;
-            color: white;
-            padding: 20px 8%;
-        }
+<style>
+:root {
+  --bg: #070b16;
+  --bg2: #0b1224;
+  --panel: rgba(16, 27, 49, .72);
+  --cyan: #55e5ff;
+  --blue: #568bff;
+  --purple: #a477ff;
+  --text: #edf5ff;
+  --muted: #9aabc4;
+  --border: rgba(100, 190, 255, .17);
+  --max: 1160px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+::selection { background: var(--cyan); color: #07101c; }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center;
+  background: #070b16;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+.loader-content { text-align: center; }
+.loader-chip {
+  width: 65px; height: 65px; margin: auto auto 20px;
+  border: 2px solid var(--cyan); border-radius: 14px;
+  display: grid; place-items: center;
+  color: var(--cyan); font-size: 25px;
+  box-shadow: 0 0 30px #55e5ff55, inset 0 0 20px #55e5ff22;
+  animation: pulse 1.2s infinite alternate;
+}
+.loader-text { color: var(--cyan); font-family: Orbitron; font-size: 11px; letter-spacing: 4px; }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 18px;
-        }
+#particles {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: -2; pointer-events: none;
+}
+.background-grid {
+  position: fixed; inset: 0; z-index: -3; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(67, 136, 210, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 136, 210, .055) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+.ambient {
+  position: fixed; width: 380px; height: 380px;
+  border-radius: 50%; filter: blur(110px);
+  opacity: .12; pointer-events: none; z-index: -1;
+}
+.ambient.one { background: #087dff; top: 10%; left: -180px; }
+.ambient.two { background: #8a38ff; top: 55%; right: -190px; }
 
-        .hero {
-            background: #172554;
-            color: white;
-            padding: 90px 8%;
-        }
+.cursor-glow {
+  position: fixed; width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, #38cfff13, transparent 70%);
+  pointer-events: none; transform: translate(-50%,-50%);
+  z-index: -1;
+}
 
-        .hero h1 {
-            font-size: 42px;
-            margin-bottom: 12px;
-        }
+.container { width: min(var(--max), 90%); margin: auto; }
+section { padding: 105px 0; position: relative; }
+.section-label {
+  color: var(--cyan); font: 600 11px Orbitron, sans-serif;
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(30px, 5vw, 46px);
+  letter-spacing: -1.5px; line-height: 1.2; margin-bottom: 16px;
+}
+.section-title span {
+  background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+  color: transparent; background-clip: text;
+}
+.section-intro { color: var(--muted); max-width: 650px; margin-bottom: 42px; }
 
-        .hero p {
-            max-width: 650px;
-            margin-bottom: 22px;
-        }
+header {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(7, 11, 22, .78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: .3s;
+}
+header.scrolled { border-color: var(--border); }
+.nav {
+  width: min(var(--max), 90%); margin: auto; height: 76px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font: 700 18px Orbitron; letter-spacing: 1px; }
+.logo span { color: var(--cyan); }
+.nav-links { display: flex; align-items: center; gap: 27px; list-style: none; }
+.nav-links a { color: var(--muted); font-size: 12px; transition: .25s; }
+.nav-links a:hover, .nav-links a.active { color: var(--cyan); }
+.menu-toggle {
+  display: none; background: none; color: var(--cyan);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 11px; font-size: 22px; cursor: pointer;
+}
+.progress-track {
+  height: 2px; width: 100%; background: transparent;
+}
+.progress-bar {
+  height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+}
 
-        .button {
-            display: inline-block;
-            background: #38bdf8;
-            color: #082f49;
-            padding: 10px 22px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 110px; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.15fr .85fr;
+  align-items: center; gap: 40px;
+}
+.availability {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border); border-radius: 30px;
+  padding: 8px 14px; color: #b9d6eb;
+  font-size: 11px; letter-spacing: 1px; margin-bottom: 26px;
+  background: #10213a66;
+}
+.dot {
+  width: 7px; height: 7px; background: #4dffb0;
+  border-radius: 50%; box-shadow: 0 0 12px #4dffb0;
+}
+.hero h1 {
+  font-size: clamp(43px, 6.2vw, 76px);
+  line-height: 1.08; letter-spacing: -3px; margin-bottom: 17px;
+}
+.hero h1 .gradient {
+  background: linear-gradient(100deg, var(--cyan), var(--blue), var(--purple));
+  color: transparent; background-clip: text;
+}
+.hero-role {
+  color: #c4d7f0; font-size: clamp(17px, 2.2vw, 23px);
+  min-height: 38px; margin-bottom: 17px;
+}
+.typing { color: var(--cyan); }
+.caret { animation: blink .8s infinite; color: var(--cyan); }
+.hero-description { color: var(--muted); max-width: 570px; font-size: 14px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 9px; padding: 12px 20px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; transition: .3s;
+  border: 1px solid var(--border); cursor: pointer;
+}
+.btn-primary {
+  color: #06101b;
+  background: linear-gradient(100deg, var(--cyan), #8db8ff);
+  border: 0; box-shadow: 0 0 25px #55e5ff33;
+}
+.btn-primary:hover { transform: translateY(-4px); box-shadow: 0 0 35px #55e5ff66; }
+.btn-outline { color: var(--text); background: #101c31; }
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-4px); }
 
-        main {
-            max-width: 1100px;
-            margin: auto;
-            padding: 35px 22px;
-        }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; }
+.hero-meta span { color: var(--muted); font-size: 11px; }
+.hero-meta strong { color: var(--cyan); font-weight: 600; }
 
-        section {
-            background: white;
-            padding: 28px;
-            margin-bottom: 25px;
-            border-radius: 10px;
-        }
+.chip-scene {
+  min-height: 420px; display: grid; place-items: center;
+  perspective: 900px; position: relative;
+}
+.chip-orbit {
+  position: absolute; width: 350px; height: 350px;
+  border: 1px solid #55e5ff38; border-radius: 50%;
+  transform: rotateX(67deg); animation: orbit 16s linear infinite;
+}
+.chip-orbit:before, .chip-orbit:after {
+  content: ""; position: absolute; inset: 22px;
+  border: 1px dashed #568bff66; border-radius: 50%;
+}
+.chip-orbit:after { inset: 48px; border-color: #a477ff55; }
+.chip {
+  width: 220px; height: 220px; position: relative;
+  display: grid; place-items: center; text-align: center;
+  border: 2px solid #55e5ff; border-radius: 24px;
+  background: linear-gradient(145deg, #132a49, #080e1d 70%);
+  box-shadow: 0 0 25px #55e5ff66, 0 0 80px #167bff35,
+              inset 0 0 35px #55e5ff20;
+  transform: rotateX(13deg) rotateY(-17deg);
+  animation: float 5s ease-in-out infinite;
+}
+.chip:before {
+  content: ""; position: absolute; inset: -13px;
+  border: 1px solid #55e5ff77; border-radius: 29px;
+  box-shadow: 0 0 25px #55e5ff22;
+}
+.chip:after {
+  content: ""; position: absolute; inset: -27px;
+  border: 1px dashed #568bff66; border-radius: 34px;
+}
+.chip-inner { font-family: Orbitron; }
+.chip-inner .chip-icon { font-size: 45px; color: var(--cyan); }
+.chip-inner h3 { font-size: 18px; letter-spacing: 4px; margin-top: 5px; }
+.chip-inner p { font-size: 9px; color: var(--cyan); letter-spacing: 3px; }
+.chip-pin {
+  position: absolute; background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.pin-top, .pin-bottom { width: 3px; height: 23px; left: 50%; }
+.pin-top { top: -25px; }
+.pin-bottom { bottom: -25px; }
+.pin-left, .pin-right { height: 3px; width: 23px; top: 50%; }
+.pin-left { left: -25px; }
+.pin-right { right: -25px; }
+.chip-caption {
+  position: absolute; bottom: 15px; color: var(--muted);
+  font: 10px Orbitron; letter-spacing: 3px;
+}
 
-        h2 {
-            color: #1d4ed8;
-            margin-bottom: 15px;
-        }
+.scroll-indicator {
+  position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);
+  color: var(--muted); font-size: 10px; letter-spacing: 3px;
+  animation: bob 1.8s infinite;
+}
 
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-        }
+.glass {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 16px; backdrop-filter: blur(14px);
+  box-shadow: 0 15px 45px #00000022;
+  transition: transform .35s, border-color .35s, box-shadow .35s;
+}
+.glass:hover {
+  border-color: #55e5ff77;
+  box-shadow: 0 15px 45px #167bff22, 0 0 25px #55e5ff12;
+}
+.about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+.about-card { padding: 30px; }
+.about-card p { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.about-card strong { color: var(--cyan); }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info-item { padding: 18px; }
+.info-item small { color: var(--muted); display: block; font-size: 10px; }
+.info-item strong { font-size: 13px; color: #eaf5ff; }
 
-        .project {
-            background: #f1f5f9;
-            padding: 18px;
-            border-radius: 8px;
-        }
+.skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+.skill-card { padding: 24px; }
+.skill-icon { color: var(--cyan); font-size: 25px; margin-bottom: 14px; }
+.skill-card h3 { font-size: 16px; margin-bottom: 8px; }
+.skill-card p { color: var(--muted); font-size: 12px; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+.tag {
+  padding: 5px 9px; border-radius: 5px;
+  background: #12243b; color: #a8dff3;
+  border: 1px solid #55e5ff22; font-size: 10px;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #0f172a;
-            color: white;
-        }
+.project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 19px; }
+.project-card { padding: 25px; position: relative; overflow: hidden; }
+.project-card:before {
+  content: ""; position: absolute; width: 160px; height: 160px;
+  background: #168bff16; filter: blur(45px); border-radius: 50%;
+  top: -80px; right: -50px; pointer-events: none;
+}
+.project-number { color: var(--cyan); font: 12px Orbitron; letter-spacing: 2px; }
+.project-card h3 { font-size: 18px; margin: 12px 0 9px; }
+.project-card p { color: var(--muted); font-size: 12px; }
+.project-card .skill-tags { margin-top: 18px; }
+.project-status {
+  display: inline-block; margin-top: 17px;
+  color: #a8dff3; font-size: 10px; letter-spacing: 1px;
+}
 
-        @media (max-width: 600px) {
-            .hero h1 {
-                font-size: 32px;
-            }
+.workflow {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 13px;
+}
+.workflow-item { padding: 23px 16px; text-align: center; position: relative; }
+.workflow-item .step { color: var(--cyan); font: 22px Orbitron; }
+.workflow-item h3 { font-size: 13px; margin: 12px 0 6px; }
+.workflow-item p { color: var(--muted); font-size: 11px; }
 
-            nav {
-                align-items: flex-start;
-            }
+.training-card { padding: 28px; display: flex; gap: 20px; align-items: flex-start; }
+.training-icon {
+  min-width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 12px; background: #112d49; color: var(--cyan); font-size: 21px;
+}
+.training-card h3 { font-size: 17px; }
+.training-card p { color: var(--muted); font-size: 12px; }
 
-            nav a {
-                margin-left: 0;
-                margin-right: 12px;
-            }
-        }
-    </style>
+.contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+.contact-card { padding: 22px; text-align: center; }
+.contact-card .contact-icon { font-size: 24px; color: var(--cyan); }
+.contact-card h3 { font-size: 13px; margin: 10px 0 4px; }
+.contact-card p { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.contact-card:hover { transform: translateY(-6px); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0; text-align: center;
+  color: var(--muted); font-size: 11px;
+}
+footer span { color: var(--cyan); }
+
+.reveal {
+  opacity: 0; transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+#top-button {
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  width: 42px; height: 42px; border: 1px solid var(--border);
+  background: #10213a; color: var(--cyan); border-radius: 10px;
+  cursor: pointer; opacity: 0; visibility: hidden; transition: .3s;
+}
+#top-button.show { opacity: 1; visibility: visible; }
+
+@keyframes pulse {
+  from { box-shadow: 0 0 15px #55e5ff33; }
+  to { box-shadow: 0 0 35px #55e5ff99, inset 0 0 20px #55e5ff33; }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes float {
+  0%,100% { transform: translateY(0) rotateX(13deg) rotateY(-17deg); }
+  50% { transform: translateY(-16px) rotateX(17deg) rotateY(-11deg); }
+}
+@keyframes orbit { to { transform: rotateX(67deg) rotateZ(360deg); } }
+@keyframes bob { 50% { transform: translate(-50%,8px); } }
+
+@media (max-width: 850px) {
+  .nav-links {
+    display: none; position: absolute; top: 76px; left: 0; width: 100%;
+    background: #0b1224; border-bottom: 1px solid var(--border);
+    padding: 20px 5%; flex-direction: column; align-items: flex-start; gap: 18px;
+  }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: block; }
+  .hero-grid, .about-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 130px; }
+  .chip-scene { min-height: 360px; }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  .workflow { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 560px) {
+  section { padding: 75px 0; }
+  .hero h1 { letter-spacing: -2px; }
+  .chip { width: 175px; height: 175px; }
+  .chip-orbit { width: 290px; height: 290px; }
+  .skills-grid, .project-grid, .contact-grid, .info-grid { grid-template-columns: 1fr; }
+  .workflow { grid-template-columns: 1fr 1fr; }
+  .training-card { flex-direction: column; }
+  .scroll-indicator { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
 </head>
 
 <body>
-
-<header>
-    <nav>
-        <strong>SAI KOLUKULURI</strong>
-        <div>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
-</header>
-
-<div class="hero">
-    <h1>Hello, I'm Sai Kolukuluri</h1>
-    <h2>VLSI Design Verification Engineer</h2>
-    <p>
-        Electronics and Communication Engineering graduate
-        with VLSI Design Verification training and an interest
-        in RTL design, SystemVerilog, UVM and functional verification.
-    </p>
-    <a class="button" href="#projects">Explore My Projects</a>
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-chip">⌘</div>
+    <div class="loader-text">INITIALIZING PORTFOLIO</div>
+  </div>
 </div>
 
+<canvas id="particles"></canvas>
+<div class="background-grid"></div>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header id="header">
+  <nav class="nav">
+    <a href="#home" class="logo">SAI<span>.</span>KV</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#verification">Verification</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
 <main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content reveal">
+      <div class="availability"><span class="dot"></span> OPEN TO VLSI DESIGN VERIFICATION OPPORTUNITIES</div>
+      <h1>SAI<br><span class="gradient">KOLUKULURI</span></h1>
+      <div class="hero-role">Aspiring <span class="typing" id="typing"></span><span class="caret">|</span></div>
+      <p class="hero-description">
+        Electronics and Communication Engineering graduate with structured VLSI
+        Design and Verification training. Building my skills in RTL design,
+        SystemVerilog, UVM and functional verification.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Explore Projects ↗</a>
+        <a class="btn btn-outline" href="#contact">Contact Me</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>ECE</strong> Graduate</span>
+        <span><strong>VLSI</strong> Trained</span>
+        <span><strong>India</strong> Open to Relocation</span>
+      </div>
+    </div>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            I am an aspiring VLSI Design Verification Engineer
-            focused on strengthening my knowledge of digital
-            electronics, Verilog, SystemVerilog, UVM and
-            AMBA protocols through practical learning and projects.
-        </p>
-    </section>
-
-    <section id="skills">
-        <h2>Technical Skills</h2>
-        <p>
-            Verilog | SystemVerilog | UVM | Digital Electronics |
-            AXI | APB | FIFO | RAM | QuestaSim
-        </p>
-    </section>
-
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="projects">
-            <div class="project"><h3>DDR4 Memory Controller</h3><p>RTL Design and Verification</p></div>
-            <div class="project"><h3>AXI Protocol</h3><p>UVM-Based Verification</p></div>
-            <div class="project"><h3>AMBA APB</h3><p>Protocol Verification</p></div>
-            <div class="project"><h3>Asynchronous FIFO</h3><p>Design and Verification</p></div>
-            <div class="project"><h3>Single Port RAM</h3><p>Design and Verification</p></div>
-            <div class="project"><h3>Ethernet MAC</h3><p>Design Verification</p></div>
+    <div class="chip-scene reveal">
+      <div class="chip-orbit"></div>
+      <div class="chip">
+        <span class="chip-pin pin-top"></span>
+        <span class="chip-pin pin-bottom"></span>
+        <span class="chip-pin pin-left"></span>
+        <span class="chip-pin pin-right"></span>
+        <div class="chip-inner">
+          <div class="chip-icon">⌘</div>
+          <h3>VLSI</h3>
+          <p>DESIGN & VERIFY</p>
         </div>
-    </section>
+      </div>
+      <div class="chip-caption">SEMICONDUCTOR TECHNOLOGY</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+</section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Email: <a href="mailto:saikolukuluri1@gmail.com">saikolukuluri1@gmail.com</a></p>
-        <p>GitHub: <a href="https://github.com/SaiKolukuluri">Visit my GitHub</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/sai-kolukuluri-ab4ba1269/">Connect on LinkedIn</a></p>
-    </section>
+<section id="about">
+  <div class="container">
+    <div class="section-label reveal">01 / ABOUT ME</div>
+    <h2 class="section-title reveal">Driven by curiosity.<br><span>Focused on verification.</span></h2>
+    <div class="about-grid">
+      <div class="glass about-card reveal">
+        <p>
+          I am an Electronics and Communication Engineering graduate
+          interested in semiconductor design and functional verification.
+          My career goal is to become a Design Verification Engineer.
+        </p>
+        <p>
+          I completed structured VLSI Design and Verification training at
+          VLSI First Institute, Hyderabad. During my learning journey, I
+          worked on a DDR4 memory controller design and verification project
+          and studied important verification concepts and protocols.
+        </p>
+        <p>
+          I am strengthening my practical knowledge through coding practice,
+          debugging, protocol study and project revision.
+        </p>
+      </div>
+      <div class="info-grid reveal">
+        <div class="glass info-item"><small>EDUCATION</small><strong>B.Tech — ECE</strong></div>
+        <div class="glass info-item"><small>GRADUATION</small><strong>2024</strong></div>
+        <div class="glass info-item"><small>TRAINING</small><strong>VLSI Design & DV</strong></div>
+        <div class="glass info-item"><small>LOCATION</small><strong>Bengaluru, India</strong></div>
+        <div class="glass info-item"><small>CAREER TARGET</small><strong>DV Engineer</strong></div>
+        <div class="glass info-item"><small>OPPORTUNITIES</small><strong>India-wide</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">02 / TECHNICAL SKILLS</div>
+    <h2 class="section-title reveal">My <span>technical toolkit</span></h2>
+    <p class="section-intro reveal">Core subjects and technologies I am learning, revising and practising for Design Verification.</p>
+    <div class="skills-grid">
+      <div class="glass skill-card reveal">
+        <div class="skill-icon">▦</div>
+        <h3>Digital Design</h3>
+        <p>Digital logic fundamentals, combinational and sequential circuits, memory concepts and finite state machines.</p>
+        <div class="skill-tags"><span class="tag">Digital Electronics</span><span class="tag">FSM</span><span class="tag">Memory</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <div class="skill-icon">⌘</div>
+        <h3>RTL Design</h3>
+        <p>RTL coding concepts and design practice using hardware description languages.</p>
+        <div class="skill-tags"><span class="tag">Verilog</span><span class="tag">RTL</span><span class="tag">Testbench</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <div class="skill-icon">⟨/⟩</div>
+        <h3>SystemVerilog</h3>
+        <p>SystemVerilog language fundamentals and verification-oriented coding practice.</p>
+        <div class="skill-tags"><span class="tag">Data Types</span><span class="tag">OOP</span><span class="tag">Assertions</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <div class="skill-icon">◈</div>
+        <h3>UVM</h3>
+        <p>Learning UVM testbench architecture and reusable verification components.</p>
+        <div class="skill-tags"><span class="tag">Sequence</span><span class="tag">Driver</span><span class="tag">Monitor</span><span class="tag">Scoreboard</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <div class="skill-icon">⇄</div>
+        <h3>Protocols</h3>
+        <p>Study and practice of commonly used on-chip communication protocols.</p>
+        <div class="skill-tags"><span class="tag">AXI</span><span class="tag">APB</span><span class="tag">AHB</span><span class="tag">I2C</span><span class="tag">SPI</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <div class="skill-icon">⌁</div>
+        <h3>Verification Concepts</h3>
+        <p>Verification planning, simulation, debugging and coverage concepts.</p>
+        <div class="skill-tags"><span class="tag">Functional Coverage</span><span class="tag">Debugging</span><span class="tag">Assertions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">03 / PROJECT SHOWCASE</div>
+    <h2 class="section-title reveal">Learning through <span>projects</span></h2>
+    <p class="section-intro reveal">A selection of design and verification projects from my training and technical learning. Project descriptions reflect my current level of understanding and practice.</p>
+    <div class="project-grid">
+      <article class="glass project-card reveal">
+        <div class="project-number">PROJECT 01 / DDR4</div>
+        <h3>DDR4 Memory Controller — Design & Verification</h3>
+        <p>Training project involving Verilog RTL modules, read/write transaction handling, address and control logic, testbench development and a UVM-based verification environment.</p>
+        <div class="skill-tags"><span class="tag">Verilog</span><span class="tag">SystemVerilog</span><span class="tag">UVM</span><span class="tag">QuestaSim</span></div>
+        <span class="project-status">TRAINING PROJECT</span>
+      </article>
+      <article class="glass project-card reveal">
+        <div class="project-number">PROJECT 02 / AXI</div>
+        <h3>AMBA AXI Protocol Verification</h3>
+        <p>Protocol study and verification practice covering AXI channel concepts, handshaking, transactions and UVM testbench architecture.</p>
+        <div class="skill-tags"><span class="tag">AXI</span><span class="tag">SystemVerilog</span><span class="tag">UVM</span></div>
+        <span class="project-status">LEARNING & PRACTICE</span>
+      </article>
+      <article class="glass project-card reveal">
+        <div class="project-number">PROJECT 03 / APB</div>
+        <h3>AMBA APB Protocol Verification</h3>
+        <p>Study and practice of APB transfers, setup and access phases, peripheral interface behaviour and basic verification scenarios.</p>
+        <div class="skill-tags"><span class="tag">APB</span><span class="tag">Verilog</span><span class="tag">SystemVerilog</span></div>
+        <span class="project-status">LEARNING & PRACTICE</span>
+      </article>
+      <article class="glass project-card reveal">
+        <div class="project-number">PROJECT 04 / FIFO</div>
+        <h3>Asynchronous FIFO — Design & Verification</h3>
+        <p>Exploration of FIFO architecture, read/write pointers, clock-domain crossing concepts and verification scenarios.</p>
+        <div class="skill-tags"><span class="tag">Verilog</span><span class="tag">FIFO</span><span class="tag">UVM</span></div>
+        <span class="project-status">LEARNING & PRACTICE</span>
+      </article>
+      <article class="glass project-card reveal">
+        <div class="project-number">PROJECT 05 / RAM</div>
+        <h3>Single Port RAM — Design & Verification</h3>
+        <p>Study of single-port memory architecture, read/write behaviour, RTL concepts and functional test scenarios.</p>
+        <div class="skill-tags"><span class="tag">Verilog</span><span class="tag">RAM</span><span class="tag">Testbench</span></div>
+        <span class="project-status">LEARNING & PRACTICE</span>
+      </article>
+      <article class="glass project-card reveal">
+        <div class="project-number">PROJECT 06 / ETHERNET</div>
+        <h3>Ethernet MAC Design Verification</h3>
+        <p>Study of Ethernet MAC verification concepts, frame structure, protocol behaviour and UVM-based testbench architecture.</p>
+        <div class="skill-tags"><span class="tag">Ethernet</span><span class="tag">SystemVerilog</span><span class="tag">UVM</span></div>
+        <span class="project-status">LEARNING & PRACTICE</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="verification">
+  <div class="container">
+    <div class="section-label reveal">04 / VERIFICATION FLOW</div>
+    <h2 class="section-title reveal">Understanding the <span>verification process</span></h2>
+    <p class="section-intro reveal">A simplified view of the steps used in a typical functional verification workflow.</p>
+    <div class="workflow">
+      <div class="glass workflow-item reveal">
+        <div class="step">01</div><h3>Understand Design</h3>
+        <p>Study specifications, interfaces and expected behaviour.</p>
+      </div>
+      <div class="glass workflow-item reveal">
+        <div class="step">02</div><h3>Build Testbench</h3>
+        <p>Develop testbench components and stimulus.</p>
+      </div>
+      <div class="glass workflow-item reveal">
+        <div class="step">03</div><h3>Run Simulation</h3>
+        <p>Execute test scenarios and inspect simulation results.</p>
+      </div>
+      <div class="glass workflow-item reveal">
+        <div class="step">04</div><h3>Debug & Analyse</h3>
+        <p>Investigate failures and review coverage results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="training">
+  <div class="container">
+    <div class="section-label reveal">05 / TRAINING & EDUCATION</div>
+    <h2 class="section-title reveal">My learning <span>foundation</span></h2>
+    <div class="glass training-card reveal">
+      <div class="training-icon">⌘</div>
+      <div>
+        <h3>VLSI First Institute — Hyderabad</h3>
+        <p>Completed structured VLSI Design and Verification training.</p>
+        <p>August 2025 – July 2026</p>
+        <div class="skill-tags"><span class="tag">RTL Design</span><span class="tag">SystemVerilog</span><span class="tag">UVM</span><span class="tag">Verification</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">06 / CONTACT</div>
+    <h2 class="section-title reveal">Let's connect and <span>build together</span></h2>
+    <p class="section-intro reveal">I am interested in entry-level VLSI Design Verification opportunities, internships and technical discussions.</p>
+    <div class="contact-grid">
+      <a class="glass contact-card reveal" href="mailto:saikolukuluri1@gmail.com">
+        <div class="contact-icon">✉</div><h3>Email</h3><p>saikolukuluri1@gmail.com</p>
+      </a>
+      <a class="glass contact-card reveal" href="https://www.linkedin.com/in/sai-kolukuluri-ab4ba1269/" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon">in</div><h3>LinkedIn</h3><p>Connect professionally</p>
+      </a>
+      <a class="glass contact-card reveal" href="https://github.com/SaiKolukuluri" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon">⌘</div><h3>GitHub</h3><p>Explore my GitHub profile</p>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:35px" class="reveal">
+      <a class="btn btn-primary" href="mailto:saikolukuluri1@gmail.com">Send Me an Email ↗</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-    <p>© 2026 Sai Kolukuluri | VLSI Design Verification Portfolio</p>
+  <div class="container">
+    <p>Designed & developed by <span>Sai Kolukuluri</span></p>
+    <p>VLSI Design Verification Portfolio · <span id="year"></span></p>
+  </div>
 </footer>
 
+<button id="top-button" aria-label="Back to top">↑</button>
+
+<script>
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Loading screen
+window.addEventListener("load", () => {
+  setTimeout(() => document.getElementById("loader").classList.add("hide"), 650);
+});
+
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+});
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// Typing animation
+const words = ["Design Verification Engineer", "RTL Design Enthusiast", "SystemVerilog Learner", "UVM Practitioner"];
+const typing = document.getElementById("typing");
+let wordIndex = 0, charIndex = 0, deleting = false;
+
+function typeEffect() {
+  if (reduceMotion) {
+    typing.textContent = words[0];
+    return;
+  }
+  const word = words[wordIndex];
+  typing.textContent = word.substring(0, charIndex);
+  if (!deleting && charIndex < word.length) {
+    charIndex++;
+    setTimeout(typeEffect, 85);
+  } else if (deleting && charIndex > 0) {
+    charIndex--;
+    setTimeout(typeEffect, 40);
+  } else {
+    deleting = !deleting;
+    if (!deleting) wordIndex = (wordIndex + 1) % words.length;
+    setTimeout(typeEffect, deleting ? 1400 : 350);
+  }
+}
+typeEffect();
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+// Header, scroll progress and top button
+const header = document.getElementById("header");
+const progressBar = document.getElementById("progressBar");
+const topButton = document.getElementById("top-button");
+
+window.addEventListener("scroll", () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? window.scrollY / scrollable * 100 : 0;
+  progressBar.style.width = progress + "%";
+  header.classList.toggle("scrolled", window.scrollY > 30);
+  topButton.classList.toggle("show", window.scrollY > 450);
+});
+
+topButton.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Active navigation section
+const sections = document.querySelectorAll("main section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: "-35% 0px -55% 0px" });
+
+sections.forEach(section => sectionObserver.observe(section));
+
+// Cursor glow
+const cursorGlow = document.getElementById("cursorGlow");
+if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener("pointermove", e => {
+    cursorGlow.style.left = e.clientX + "px";
+    cursorGlow.style.top = e.clientY + "px";
+  });
+} else {
+  cursorGlow.style.display = "none";
+}
+
+// Animated particle network
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let particles = [];
+let canvasWidth = 0, canvasHeight = 0;
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvasWidth = window.innerWidth;
+  canvasHeight = window.innerHeight;
+  canvas.width = canvasWidth * ratio;
+  canvas.height = canvasHeight * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const count = Math.min(65, Math.floor(canvasWidth / 18));
+  particles = Array.from({ length: count }, () => ({
+    x: Math.random() * canvasWidth,
+    y: Math.random() * canvasHeight,
+    vx: (Math.random() - .5) * .35,
+    vy: (Math.random() - .5) * .35,
+    r: Math.random() * 1.5 + .5
+  }));
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+  particles.forEach((p, i) => {
+    if (!reduceMotion) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > canvasWidth) p.vx *= -1;
+      if (p.y < 0 || p.y > canvasHeight) p.vy *= -1;
+    }
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(85,229,255,.65)";
+    ctx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dx = p.x - q.x, dy = p.y - q.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 115) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(85,160,255,${.12 * (1 - distance / 115)})`;
+        ctx.lineWidth = .7;
+        ctx.stroke();
+      }
+    }
+  });
+  if (!reduceMotion) requestAnimationFrame(drawParticles);
+}
+drawParticles();
+</script>
 </body>
 </html>
